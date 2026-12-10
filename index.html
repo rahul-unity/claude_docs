@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Superpowers for the team</title>
+<meta name="claude:search" content="A one-screen team guide to the Superpowers skill set for Claude, drawn as a transit line map where each station is a skill. Click a station to see what it does, an example from team projects and a prompt to copy. Three team rules and how to start sit beside it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly team handbook, one glance, no blame
+   IDEA: a metro line map pinned on the wall: the workflow is a route, skills are stations
+   PICTURE: main line of 7 stations + branch line of 5, clickable, with a live station card
+   COLOUR and TYPE: deep green ground, lime-white line, coral accent; Inter Tight + Inter
+   LAYOUT: one viewport on desktop: title bar, map, then card | team rules */
+:root{color-scheme:light dark;--g:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--card:light-dark(#ffffff,#10221e);--ink2:light-dark(#10221e,#e8f1ee);--mute:light-dark(#4f625d,#9db2ac);--deep:light-dark(#00463c,#7fd6b8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--g);color:#fff;font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+code{font:13px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{max-width:1280px;margin:0 auto;padding:clamp(14px,2vw,24px) max(3vw,14px);display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:clamp(10px,1.6vh,18px)}
+@media(min-width:900px){.app{height:100dvh}}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:clamp(26px,3vw,36px)}
+.top p{margin:4px 0 0;color:var(--lime);max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid rgba(230,245,200,.45);color:var(--lime);border-radius:20px;padding:4px 11px;font-size:13px;white-space:nowrap}
+</style>
+<div class="app">
+ <header class="top">
+  <div><h1>Superpowers: from a fuzzy idea to verified code</h1>
+  <p>Small working habits Claude follows in order. Pick a station to see what it does and copy a prompt.</p></div>
+  <div class="chips"><span class="chip">Starts by itself</span><span class="chip">Or type /superpowers:name</span><span class="chip">Best with repo access</span></div>
+ </header>
+
+<style>
+.map{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(12px,2vw,28px)}
+.lname{font:600 13px Inter;color:var(--lime);margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.lname i{width:20px;height:5px;border-radius:3px;background:var(--lime)}.lname.b i{background:var(--coral)}
+.route{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));list-style:none;margin:0;padding:0}
+.route::before{content:"";position:absolute;left:calc(50%/var(--n));right:calc(50%/var(--n));top:17px;height:6px;border-radius:3px;background:var(--lime)}
+.route.b::before{background:var(--coral)}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#fff;padding:4px 1px;width:100%;min-height:44px;text-align:center}
+.st .dot{width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--g);box-shadow:0 0 0 3px var(--lime);transition:transform .2s}
+.b .st .dot{box-shadow:0 0 0 3px var(--coral)}
+.st .nm{font:600 13px/1.2 Inter}
+.st[aria-pressed=true] .dot{transform:scale(1.3);background:var(--coral)}
+.b .st[aria-pressed=true] .dot{background:var(--lime)}
+.st:hover .dot{transform:scale(1.15)}
+@media(max-width:899px){.map{grid-template-columns:1fr}}
+@media(max-width:560px){
+ .route{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.route::before{display:none}
+ .st{flex-direction:row;justify-content:flex-start;text-align:left;background:rgba(255,255,255,.07);border-radius:10px;padding:8px}
+}
+</style>
+ <nav class="map" aria-label="Skill stations">
+  <div><p class="lname"><i></i>Main line: idea to merge</p><ol class="route" id="main" style="--n:7"></ol></div>
+  <div><p class="lname b"><i></i>Branch line: use any time</p><ol class="route b" id="side" style="--n:5"></ol></div>
+ </nav>
+
+<style>
+.low{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(12px,1.6vw,20px);min-height:0}
+.panel,.rules{background:var(--card);color:var(--ink2);border-radius:14px;padding:clamp(14px,1.8vw,22px);overflow:auto}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(12px,2vw,26px);align-content:start}
+.panel h2{font-size:28px;margin-top:2px}.panel p{margin:8px 0 0}
+.tag{display:inline-block;font:600 12px Inter;padding:2px 9px;border-radius:20px;background:var(--lime);color:var(--g);margin:0 4px 6px 0}.tag.r{background:var(--coral);color:#fff}
+.box{border-left:4px solid var(--coral);padding:1px 0 1px 12px;margin-bottom:12px}
+.box h3{font:600 13px Inter;color:var(--coral);margin:0 0 3px}
+.prompt{background:var(--g);color:var(--lime);border-radius:10px;padding:10px 10px 10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.copy{background:var(--lime);color:var(--g);border:0;border-radius:8px;padding:0 14px;min-height:44px;font-weight:600;flex:none}
+.rules h2{font-size:20px;margin-bottom:10px}
+.rule{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid light-dark(#e1eae6,#24372f)}
+.rule:first-of-type{border-top:0}
+.rule .k{font:700 26px/1 "Inter Tight";color:var(--coral)}
+.rule b{display:block}.rule span{color:var(--mute);font-size:14px}
+.rule code{color:var(--deep)}
+.need{margin-top:10px;font-size:13px;color:var(--mute)}
+@media(max-width:899px){.low{grid-template-columns:1fr}}
+@media(max-width:640px){.panel{grid-template-columns:1fr}}
+</style>
+ <main class="low">
+  <section class="panel" id="panel" aria-live="polite"></section>
+  <aside class="rules">
+   <h2>Our three team rules</h2>
+   <div class="rule"><div class="k">1</div><div><b>Root cause before fix</b><span>Every P0/P1 goes through <code>systematic-debugging</code>.</span></div></div>
+   <div class="rule"><div class="k">2</div><div><b>Proof before "done"</b><span>Show test, build or query output. <code>verification-before-completion</code></span></div></div>
+   <div class="rule"><div class="k">3</div><div><b>Clear scope before estimate</b><span>New CRs start with <code>brainstorming</code>, then <code>writing-plans</code>.</span></div></div>
+   <p class="need"><b>Plain chat:</b> brainstorm, plans, debugging with pasted logs, reviews. <b>Needs a repo:</b> TDD, worktrees, finishing a branch.</p>
+  </aside>
+ </main>
+</div>
+
+<script>
+{
+const S=[
+{id:'brainstorming',n:'Brainstorm',line:'m',what:'Asks one question at a time until the requirement is clear, suggests 2–3 approaches with trade-offs, and writes a short design to approve.',ex:'New CRs like BLOM Phase 2, Banque Misr SSO or MOHRE: settle "IdP- or SP-initiated?" or "Do existing users need migration?" before estimating.',p:'Brainstorm the SAML SSO integration for Banque Misr on our WPS Corporate IDP.'},
+{id:'writing-plans',n:'Plan',line:'m',what:'Breaks the approved design into small tasks of 2–5 minutes each, with exact files and test steps.',ex:'One plan becomes the estimate, the task list for the sprint and a KT note for whoever picks it up.',p:'Write an implementation plan from this approved design, split into small tasks.'},
+{id:'test-driven-development',n:'Test first',line:'m',repo:1,what:'Writes a failing test first, then the code, then shows the test passing.',ex:'Salary decimals: a test that 1500.555 is rejected or rounded to 2 decimals keeps the rule from breaking later.',p:'TDD: add Prevalidate API validation so salary amount allows max 2 decimals.'},
+{id:'subagent-driven-development',n:'Execute',line:'m',repo:1,what:'Works through the plan task by task and checks each step before moving on. executing-plans does the same inline.',ex:'Multi-part modules like Group CR My Companies or salary payment listing: problems show up per task, not at SIT.',p:'Execute this plan with subagent-driven development.'},
+{id:'requesting-code-review',n:'Review',line:'m',what:'Reviews work against the original requirement, not just style, and sorts findings into Critical, Important and Minor.',ex:'Before raising a PR, check it against the Jira story so missing behaviour gets caught before the lead reviews it.',p:'Apply requesting-code-review to my changes against the Jira story RWEM-xxx.'},
+{id:'verification-before-completion',n:'Verify',line:'m',what:'Won\'t say "done" or "fixed" without running a test, build or query and showing the result.',ex:'Before marking a fix done in Jira or the tracker, attach the output: test run, API response or DB query.',p:'Before you call this fixed, show me the test or query output that proves it.'},
+{id:'finishing-a-development-branch',n:'Finish',line:'m',repo:1,what:'Once tests pass, helps decide: merge, raise a PR, keep the branch or discard it.',ex:'Release branches and hotfixes running at the same time: a clean checklist so nothing half-merged reaches preprod.',p:'Tests pass. Help me finish this branch.'},
+{id:'systematic-debugging',n:'Debug',line:'s',what:'Four phases before any fix: reproduce, trace layer by layer (UI → API → service → DB), test one written hypothesis, then fix and add a test.',ex:'WCORP-96: the DB had ThirdPartySalary = 1 but the API returned false. Tracing each layer finds where the value turns wrong.',p:'Use systematic debugging. DB has ThirdPartySalary=1 but API returns false. Here\'s the repository method and DTO mapping.'},
+{id:'receiving-code-review',n:'Feedback',line:'s',what:'Checks whether a review comment is technically right before changing anything, then accepts it or answers with reasons.',ex:'When your PR gets comments from the lead or QA, check each one first instead of changing code blindly.',p:'Use receiving-code-review on these PR comments before I change anything.'},
+{id:'dispatching-parallel-agents',n:'Parallel',line:'s',what:'Investigates independent tasks at the same time, then gives one combined summary.',ex:'A batch of unrelated mobile regression bugs from QA gets looked at together instead of one by one.',p:'These 5 regression bugs are independent. Investigate in parallel.'},
+{id:'using-git-worktrees',n:'Worktrees',line:'s',repo:1,what:'Gives each branch its own folder, so a hotfix doesn\'t disturb in-progress work.',ex:'Fix a Digital Banking hotfix on the release branch while your feature build keeps running.',p:'Set up a worktree for the release hotfix.'},
+{id:'writing-skills',n:'Skills',line:'s',what:'Tests a skill the way TDD tests code: finds where Claude fails without it, then writes the skill to fix that.',ex:'Improve shared team skills like pr-reviewer, wps-database-engineering or ufx-grid when they miss a case.',p:'Use writing-skills to make pr-reviewer handle large PRs that Azure DevOps truncates.'}
+];
+const main=document.getElementById('main'),side=document.getElementById('side'),panel=document.getElementById('panel');
+const btn=s=>`<li><button class="st" data-id="${s.id}" aria-pressed="false"><span class="dot"></span><span class="nm">${s.n}</span></button></li>`;
+main.innerHTML=S.filter(s=>s.line==='m').map(btn).join('');
+side.innerHTML=S.filter(s=>s.line==='s').map(btn).join('');
+function show(id){
+ const s=S.find(x=>x.id===id)||S[0];
+ document.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===s.id));
+ panel.innerHTML=`<div><span class="tag">${s.line==='m'?'Main line':'Branch line'}</span>${s.repo?'<span class="tag r">Needs a repo</span>':''}<h2>${s.n}</h2><p><code>superpowers:${s.id}</code></p><p>${s.what}</p></div>
+ <div><div class="box"><h3>On our projects</h3>${s.ex}</div><div class="prompt"><span id="pp">${s.p}</span><button class="copy">Copy</button></div></div>`;
+ try{localStorage.setItem('spt-station',s.id)}catch(e){}
+}
+document.addEventListener('click',e=>{
+ const st=e.target.closest('.st');if(st){show(st.dataset.id);return}
+ const c=e.target.closest('.copy');if(c){navigator.clipboard.writeText(document.getElementById('pp').textContent).then(()=>{c.textContent='Copied';setTimeout(()=>c.textContent='Copy',1500)}).catch(()=>{c.textContent='Select text'})}
+});
+let saved=null;try{saved=localStorage.getItem('spt-station')}catch(e){}
+show(saved||'brainstorming');
+}
+</script>
+</body>
+</html>
